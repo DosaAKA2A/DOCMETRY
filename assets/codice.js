@@ -463,8 +463,8 @@ function anDetail(a) {
 }
 // Ficha de un encantamiento (Dosa 01/11): cada libro con su nivel, lo que da y su nombre en inglés
 // colores de cada tier en AdvancedEnchantments (groups.yml → global-color): los mismos que los libros en el juego
-const AE_C = { Simple: '#AAAAAA', Único: '#55FF55', Elite: '#55FFFF', Supremo: '#FFFF55', Legendario: '#FFAA00', Ancestral: '#FF55FF' };
-const ENC_TC = { Simple: 'D', Único: 'C', Elite: 'B', Supremo: 'A', Legendario: 'S', Ancestral: 'EX' };
+const AE_C = { Navideño: '#FF5555', Simple: '#AAAAAA', Único: '#55FF55', Elite: '#55FFFF', Supremo: '#FFFF55', Legendario: '#FFAA00', Ancestral: '#FF55FF' };
+const ENC_TC = { Navideño: 'EX', Simple: 'D', Único: 'C', Elite: 'B', Supremo: 'A', Legendario: 'S', Ancestral: 'EX' };
 const ROM = n => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n] || String(n);
 function encDetail(e) {
   const t = ENC_TC[e.tier] || 'D';
@@ -602,7 +602,8 @@ const B = {
   },
   encantamientos(el) {
     // Dosa 02/11: como una tier list. Fila = tier de AE; icono = el objeto en el que se pone; el efecto, al pasar el ratón
-    const tc = { Simple: 'D', Único: 'C', Elite: 'B', Supremo: 'A', Legendario: 'S', Ancestral: 'EX' }, ord = { Simple: 1, Único: 2, Elite: 3, Supremo: 4, Legendario: 5, Ancestral: 6 };
+    // 03/12: el libro de evento (Navideño) va en la fila del Ancestral; va primero para que la fila siga llamándose Ancestral
+    const tc = { Navideño: 'EX', Simple: 'D', Único: 'C', Elite: 'B', Supremo: 'A', Legendario: 'S', Ancestral: 'EX' }, ord = { Navideño: 7, Simple: 1, Único: 2, Elite: 3, Supremo: 4, Legendario: 5, Ancestral: 6 };
     const TN = Object.fromEntries(Object.entries(tc).map(([k, v]) => [v, k]));
     const para = p => /arco|ballesta/i.test(p) && !/espada|hacha|armas/i.test(p) ? 'Arcos y tridentes' : /tridente/i.test(p) && !/espada/i.test(p) ? 'Arcos y tridentes'
       : /espada|hacha|^armas$/i.test(p) && !/herramient/i.test(p) ? 'Armas' : /armadura|bota|casco|pechera|pantal|elytra/i.test(p) ? 'Armaduras'
