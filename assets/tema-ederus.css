@@ -52,8 +52,8 @@ body{font-family:var(--f-body);color:var(--ink)}
 .note{border-left:3px solid var(--violet)!important}
 
 /* barra superior y menú: cristal como la cabecera de la tienda */
-.top{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent),rgba(11,10,22,.78);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-bottom:1px solid var(--line-soft);box-shadow:var(--inset-top),0 10px 32px -18px #000000e6}
-.rail{background:linear-gradient(180deg,rgba(26,23,48,.85),rgba(18,16,31,.85));-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border-right:1px solid var(--line-soft)}
+.top{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent),rgba(11,10,22,.96);border-bottom:1px solid var(--line-soft);box-shadow:var(--inset-top),0 10px 32px -18px #000000e6}
+.rail{background:linear-gradient(180deg,rgba(26,23,48,.97),rgba(18,16,31,.97));border-right:1px solid var(--line-soft)}
 /* menú: el elemento activo como en la tienda (degradado suave + línea a la izquierda) */
 .rail a{border-radius:10px;color:var(--ink-2)}
 .rail a:hover{background:rgba(255,255,255,.04);color:var(--ink)}
@@ -67,7 +67,7 @@ body{font-family:var(--f-body);color:var(--ink)}
 .hot__tag{border-radius:7px;font:800 9px var(--f-head)!important;letter-spacing:.06em}
 
 /* panel lateral, buscador y recuadros */
-.dr{border-radius:20px 0 0 20px;background:linear-gradient(180deg,rgba(26,23,48,.96),rgba(18,16,31,.97));-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);box-shadow:inset 0 0 0 1px rgba(97,60,244,.45),var(--sh-3)}
+.dr{border-radius:20px 0 0 20px;background:linear-gradient(180deg,rgba(26,23,48,.96),rgba(18,16,31,.97));box-shadow:inset 0 0 0 1px rgba(97,60,244,.45),var(--sh-3)}
 .dr__hero{border-bottom-color:var(--line-soft)}
 .mctip,.ctip{border-radius:12px;background:rgba(18,16,31,.97);box-shadow:inset 0 0 0 1px rgba(97,60,244,.6),var(--sh-3)}
 .pal__box{border-radius:20px;border:1px solid transparent;background:var(--panel-fondo) padding-box,var(--panel-borde) border-box;box-shadow:var(--sh-3)}

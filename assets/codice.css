@@ -663,7 +663,7 @@ main{view-transition-name:main-view}
 .tt .slot{background:none;box-shadow:none;overflow:visible}
 .tt .slot::before{display:none}
 .tt .slot::after,.tt:hover .slot::after,.tt:focus-visible .slot::after{background:none}
-.tt .slot .ic,.tt .slot .face{--o:var(--c);filter:drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(0 4px 5px color-mix(in srgb,var(--negro) 55%,transparent));transition:transform .15s cubic-bezier(.2,.7,.2,1)}
+.tt .slot .ic,.tt .slot .face{--o:var(--c);filter:drop-shadow(2px 0 0 var(--o)) drop-shadow(-2px 0 0 var(--o)) drop-shadow(0 2px 0 var(--o)) drop-shadow(0 -2px 0 var(--o)) drop-shadow(2px 3px 0 color-mix(in srgb,var(--negro) 45%,transparent));transition:transform .15s cubic-bezier(.2,.7,.2,1)}
 .tt:hover .slot,.tt:focus-visible .slot{box-shadow:none}
 .tt:hover .slot .ic,.tt:hover .slot .face,.tt:focus-visible .slot .ic,.tt:focus-visible .slot .face{transform:scale(1.1) rotate(-3deg)}
 /* EX: contorno dorado que se enciende cada pocos segundos */
