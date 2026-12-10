@@ -343,7 +343,7 @@ main{min-width:0;padding:0 var(--gut)}
 .tt:hover .slot{box-shadow:inset 0 0 0 2px var(--c)}
 .tt:focus-visible{outline:none}
 .tt:focus-visible .slot{outline:2px solid var(--mc-e);outline-offset:2px}
-.tt .nm{font:700 12px/1.15 var(--f-body);max-height:2.3em;overflow:hidden;color:var(--ink-2)}
+.tt .nm{font:700 12px/1.15 var(--f-body);max-height:3.5em;overflow:hidden;color:var(--ink-2)}
 .tt:hover .nm{color:var(--ink)}
 .tt .pw{font:400 9.5px var(--f-px);color:var(--gold);display:grid;gap:1px}
 .tt .pw span{white-space:nowrap}
