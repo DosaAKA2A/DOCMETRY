@@ -673,6 +673,11 @@ main{view-transition-name:main-view}
 @property --o{syntax:'<color>';inherits:true;initial-value:#c58cff}
 @media (prefers-reduced-motion:reduce){.tt .slot.glint .ic,.tt .slot.glint .face{animation:none}}
 /* ficha de encantamiento: un libro por nivel */
+.eqh{padding:12px 14px;border:2px solid var(--tip-b2);border-radius:var(--r)}.eqh+.eqh{margin-top:10px}
+.eqh b{display:block;color:var(--blanco);font-size:15px}.eqh small{font:400 10px var(--f-px);color:var(--mc-7)}.eqh p{margin:8px 0 0;color:var(--ink-2);line-height:1.5}
+.eqc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.eqc>div{padding:12px 14px;border:2px solid var(--tip-b2);border-radius:var(--r)}.eqc>div:only-child{grid-column:1/-1}
+.eqc b{color:var(--blanco);font-size:14px}.eqc ul{margin:6px 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:14px;line-height:1.55}
+@media(max-width:560px){.eqc{grid-template-columns:1fr}}
 .encdesc{margin:0;color:var(--ink-2);line-height:1.5}
 .books{display:grid;gap:8px}
 .book{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;background:var(--slot-osc);border:1px solid var(--stone);border-radius:4px}

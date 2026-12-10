@@ -435,20 +435,26 @@ const mxW = () => MX.w || (MX.w = { poder: max(D.armas, 'poder'), dano: max(D.ar
 const mxN = () => MX.n || (MX.n = { vida: max(D.anomalias, 'vida'), dano_real: max(D.anomalias, 'dano_real'), dificultad: max(D.anomalias, 'dificultad') });
 const rankOf = (list, it, k) => [...list].sort((a, b) => b[k] - a[k]).indexOf(it) + 1;
 
+// bonos, habilidades y cómo se consigue (Dosa 10/12): solo en las fichas que traen esos datos
+function equipoExtra(x) {
+  return (x.bonos ? `<div><h4>Bonos del set</h4><div class="dkv">${x.bonos.map(([n, t]) => `<div><span>${n} piezas</span><b>${esc(t)}</b></div>`).join('')}</div></div>` : '') +
+    (x.hab ? `<div><h4>${x.hab.length > 1 ? 'Habilidades' : 'Habilidad'}</h4>${x.hab.map(h => `<div class="eqh"><b>${esc(h.n)}</b><small>${esc(h.q)} · Recarga: ${esc(h.cd)}</small><p>${esc(h.d)}</p></div>`).join('')}</div>` : '') +
+    (x.como ? `<div><h4>Cómo se consigue</h4><p class="encdesc">${esc(x.como.t)}</p><div class="eqc">${x.como.filas.map(f => `<div><b>${esc(f.n)}</b><ul>${f.p.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('')}</div></div>` : '');
+}
 function setDetail(s) {
   const m = mxA();
   openDrawer({ kind: 'Armadura · ' + s.origen, title: s.nombre, art: ico(s.icon, s.dye, 1), color: s.col || TC[s.tier], link: 'tl-armaduras/' + s.id, compare: { kind: 'a', it: s },
     sub: `<span class="pill tier-${s.tier}">${s.tier}</span> Puesto ${rankOf(D.armaduras, s, 'poder')} de ${D.armaduras.length} por poder`,
     bars: [['Poder', s.poder, m.poder], ['Armadura', s.armadura, m.armadura], ['Dureza', s.dureza, m.dureza], ['Vida extra', s.vida, m.vida]],
     kv: [['Origen', esc(s.origen)], ['Tier', `<span class="pill tier-${s.tier}">${s.tier}</span>${fmt(s.poder)}`], ['Piezas', fmt((s.piezas || []).length)], ['Id', esc(s.id)]],
-    extra: (s.fig ? `<div><h4>Puesta</h4><div class="fig"><img alt="${esc(s.nombre)} puesta, de frente" src="${s.fig}"></div></div>` : '') + (s.piezas && s.piezas.length ? `<div><h4>Piezas</h4><div class="pieces">${s.piezas.map((p, i) => `<div class="pc" style="--i:${i}">${ico(p.m, p.d)}<span><b>${esc(p.n)}</b><small>${fmt(p.a)} arm · ${fmt(p.t)} dur · +${fmt(p.v)} vida</small></span></div>`).join('')}</div></div>` : '') });
+    extra: (s.fig ? `<div><h4>Puesta</h4><div class="fig"><img alt="${esc(s.nombre)} puesta, de frente" src="${s.fig}"></div></div>` : '') + (s.piezas && s.piezas.length ? `<div><h4>Piezas</h4><div class="pieces">${s.piezas.map((p, i) => `<div class="pc" style="--i:${i}">${ico(p.m, p.d)}<span><b>${esc(p.n)}</b><small>${p.a || p.t || p.v ? `${fmt(p.a)} arm · ${fmt(p.t)} dur · +${fmt(p.v)} vida` : 'Arma o herramienta del set'}</small></span></div>`).join('')}</div></div>` : '') + equipoExtra(s) });
 }
 function armaDetail(a) {
   const m = mxW();
   openDrawer({ kind: 'Arma · ' + a.clase, title: a.nombre, art: ico(a.icon, null, 1), color: a.col || TC[a.tier], link: 'tl-armas/' + a.id, compare: { kind: 'w', it: a },
     sub: `<span class="pill tier-${a.tier}">${a.tier}</span> Puesto ${rankOf(D.armas, a, 'poder')} de ${D.armas.length} por poder`,
     bars: [['Poder', a.poder, m.poder], ['Daño normal', a.dano, m.dano], ['Daño crítico', a.max, m.max], ['Daño medio', a.media, m.media], ['Prob. de crítico', a.critico, 100, a.critico + ' %']],
-    kv: [['Clase', esc(a.clase)], ['Origen', esc(a.origen)], ['Tier', `<span class="pill tier-${a.tier}">${a.tier}</span>${fmt(a.poder)}`], ['Id', esc(a.id)]] });
+    kv: [['Clase', esc(a.clase)], ['Origen', esc(a.origen)], ['Tier', `<span class="pill tier-${a.tier}">${a.tier}</span>${fmt(a.poder)}`], ['Id', esc(a.id)]], extra: equipoExtra(a) });
 }
 function anDetail(a) {
   const N = a.dano || 1, x = v => v == null ? '—' : fmt(Math.round(v * 10) / 10), m = mxN();
@@ -571,7 +577,7 @@ const B = {
   'tl-armaduras'(el) {
     el.innerHTML = head('tl-armaduras', 'Tier list de armaduras', 'Los sets de armadura del Survival, de más a menos fuertes. Toca un set para ver sus piezas.', tierStats(D.armaduras, ['EX', 'S', 'A', 'B', 'C', 'D'])) +
       `<div id="tl"></div>` + sect('Todas las armaduras', '<div id="tb" class="rv"></div>', 'DB', 'Pulsa una fila para abrir la ficha. Ordena tocando la cabecera.') + fichas('armaduras');
-    const G = ['Anomalía', 'Mazmorra', 'Cajas y eventos', 'VIP', 'Hitos', 'Inferno', 'Calamity', 'Pesca', 'Lotería', 'Playtime (God Kit)'];
+    const G = ['Anomalía', 'Mazmorra', 'Cajas y eventos', 'VIP', 'Hitos', 'Inferno', 'Eventos', 'Calamity', 'Pesca', 'Lotería', 'Playtime (God Kit)'];
     tierlist($('#tl', el), D.armaduras.filter(s => G.includes(s.origen)), { groups: G, tiers: ['EX', 'S', 'A', 'B', 'C', 'D'], group: s => s.origen, groupLabel: 'origen', name: 'nombre', value: s => s.poder, icon: s => ico(s.icon, s.dye, 1), detail: setDetail, tip: 'a', techo: { EX: 9000 } });  // Dosa 10/12: el rango de EX llega hasta 9.000
     table($('#tb', el), [{ k: 'nombre', l: 'Set', render: (r, re) => `<span class="row">${ico(r.icon, r.dye)}<b>${hl(r.nombre, re)}</b></span>` }, { k: 'origen', l: 'Origen' }, { k: 'tier', l: 'Tier', t: 'tier' }, { k: 'poder', l: 'Poder', t: 'bar' }, { k: 'armadura', l: 'Armadura', t: 'num' }, { k: 'dureza', l: 'Dureza', t: 'num' }, { k: 'vida', l: 'Vida extra', t: 'num' }], D.armaduras, { filters: ['origen', 'tier'], sort: 'poder', onRow: setDetail, name: 'armaduras' });
   },

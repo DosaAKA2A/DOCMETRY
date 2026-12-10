@@ -46,7 +46,7 @@ body{font-family:var(--f-body);color:var(--ink)}
 .vh::before{display:none}
 .cc.spot:hover,.ct:hover,.mz:hover,.pzcard:hover,.npc:hover,.ans:hover,.champ:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--violet),var(--sh-3)!important}
 /* elementos pequeños: el estilo de los chips y casillas de la tienda */
-.pzc,.mz-mob,.mz-drop,.mz-enc__q,.shop__mat,.pz,.book,.note,.tagbox,.dkv>div{border:1px solid var(--line-soft)!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;box-shadow:none}
+.pzc,.mz-mob,.mz-drop,.mz-enc__q,.shop__mat,.pz,.book,.note,.tagbox,.dkv>div,.eqh,.eqc>div{border:1px solid var(--line-soft)!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;box-shadow:none}
 .pzc:hover{border-color:var(--violet)!important;background:rgba(97,60,244,.10)!important}
 .pzc.unico{border:2px solid #fff!important}
 .note{border-left:3px solid var(--violet)!important}
