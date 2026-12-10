@@ -265,7 +265,7 @@ function tierlist(el, items, o) {
   const tiers = o.tiers, groups = o.groups; let q = '', off = new Set(), offT = new Set(), cols = false, first = true;  // Dosa 02/11: «Todo junto» por defecto
   const sorted = [...items].sort((a, b) => o.value(b) - o.value(a));
   const fv = o.fmtv || fmt, tn = t => (o.tierName ? o.tierName(t) : t), tc = t => (o.tierColor ? o.tierColor(t) : TC[t]);
-  const rng = t => { const v = sorted.filter(i => i.tier === t).map(o.value); if (!v.length) return 'sin entradas'; const mn = Math.min(...v), mx = Math.max(...v); return mn === mx ? fv(mn) : fv(mn) + ' – ' + fv(mx); };
+  const rng = t => { const v = sorted.filter(i => i.tier === t).map(o.value); if (!v.length) return 'sin entradas'; const mn = Math.min(...v), mx = Math.max(...v, (o.techo || {})[t] || 0); return mn === mx ? fv(mn) : fv(mn) + ' – ' + fv(mx); };
   const cntT = t => sorted.filter(i => i.tier === t).length;
   el.innerHTML = `<div class="tlbar">
     <div class="tlbar__row"><label class="field">${SVG.search}<input type="search" placeholder="Buscar por nombre…" aria-label="Buscar en la tier list"></label>
@@ -579,7 +579,7 @@ const B = {
     el.innerHTML = head('tl-armas', 'Tier list de armas', 'Las armas del Survival, de más a menos fuertes. Toca un arma para ver su ficha.', tierStats(D.armas, ['EX', 'S', 'A', 'B', 'C', 'D'])) +
       `<div id="tl"></div>` + sect('Todas las armas', '<div id="tb" class="rv"></div>', 'DB', 'Incluye las de tier D, que no salen en la tier list.') + fichas('armas');
     const G = ['Espada', 'Hacha', 'Lanza', 'Tridente', 'Arco', 'Ballesta', 'Mazo'];
-    tierlist($('#tl', el), D.armas.filter(a => a.tier !== 'D'), { groups: G.filter(g => D.armas.some(a => a.clase === g)), tiers: ['EX', 'S', 'A', 'B', 'C'], group: a => a.clase, groupLabel: 'clase', name: 'nombre', value: a => a.poder, icon: a => ico(a.icon, null, 1), detail: armaDetail, tip: 'w' });
+    tierlist($('#tl', el), D.armas.filter(a => a.tier !== 'D'), { groups: G.filter(g => D.armas.some(a => a.clase === g)), tiers: ['EX', 'S', 'A', 'B', 'C'], group: a => a.clase, groupLabel: 'clase', name: 'nombre', value: a => a.poder, icon: a => ico(a.icon, null, 1), detail: armaDetail, tip: 'w', techo: { EX: 11000 } });  // Dosa 10/12: el rango de EX llega hasta 11.000
     table($('#tb', el), [{ k: 'nombre', l: 'Arma', render: (r, re) => `<span class="row">${ico(r.icon)}<b>${hl(r.nombre, re)}</b></span>` }, { k: 'clase', l: 'Clase' }, { k: 'origen', l: 'Origen' }, { k: 'tier', l: 'Tier', t: 'tier' }, { k: 'dano', l: 'Daño', t: 'num' }, { k: 'critico', l: 'Crítico', t: 'num', u: ' %' }, { k: 'max', l: 'Daño crítico', t: 'num' }, { k: 'poder', l: 'Poder', t: 'bar' }], D.armas, { filters: ['clase', 'origen', 'tier'], sort: 'poder', onRow: armaDetail, name: 'armas' });
   },
   'tl-anomalias'(el) {
