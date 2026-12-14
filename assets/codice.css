@@ -6,7 +6,7 @@
    ========================================================================== */
 :root{
   /* ===== PALETA · todos los colores de la guía salen de aquí (CSS y JS). Cambia uno y cambia en toda la página ===== */
-  --negro:#000;--blanco:#fff;--ink-3:#8d879a;--az-fondo:#002233;--mc-9:#5555FF;--gris-mc:#3f3f3f;
+  --negro:#000;--blanco:#fff;--pz-charco:#3fae3a;--ink-3:#8d879a;--az-fondo:#002233;--mc-9:#5555FF;--gris-mc:#3f3f3f;
   /* huecos y marcos estilo inventario */
   --hueco:#08070b;--hueco-luz:#3e3a49;--marco-luz:#4a4656;--marco-sombra:#0a090d;--inv:#2a2733;
   --slot:#1d1b24;--slot-osc:#17151d;--slot-medio:#24222c;--slot-2:#1b1922;--slot-3:#201e28;
@@ -867,6 +867,18 @@ main{view-transition-name:main-view}
 .pz-z{--zc:#458ee7;display:flex;align-items:center;gap:14px;min-width:min(100%,300px);padding:14px 20px 14px 14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
   background:color-mix(in srgb,var(--zc) 8%,var(--obs-2));border:2px solid var(--zc);border-radius:14px;transition:background .15s,transform .15s}
 .pz-z.cal{--zc:#e2483f}
+.pz-z.chq{--zc:var(--pz-charco)}
+.pz-cals{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2)}
+.pz-cal{display:inline-flex;align-items:center;gap:6px}
+.pz-cal i{width:22px;height:8px;border-radius:4px;background:var(--cc)}
+.pz-cal.fuera{opacity:.45}
+.pz-ext{background:var(--pz-charco)!important}
+.pz-ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:var(--ink)}
+.pz-unicas{margin:14px 0 0}
+.pz-unicas summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.pz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pz-chip{padding:4px 10px;border:1px solid var(--stone);border-radius:999px;font-size:12.5px;color:var(--ink-2);text-decoration:none}
+a.pz-chip:hover{border-color:var(--stone-2);color:var(--ink)}
 .pz-z:hover{background:color-mix(in srgb,var(--zc) 22%,var(--obs-2));transform:translateY(-1px)}
 .pz-z .ic{width:40px;height:40px;flex:none}
 .pz-z span{display:grid;gap:2px}
