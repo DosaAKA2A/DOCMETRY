@@ -935,3 +935,6 @@ a.pz-chip:hover{border-color:var(--stone-2);color:var(--ink)}
 .cr-rg{display:flex;align-items:center;gap:16px;padding:16px}
 .cr-rg>b{font:800 30px/1 var(--f-head);min-width:40px;text-align:center;color:var(--gold)}
 .cr-rg strong,.cr-rg span{display:block}.cr-rg span{font-size:14px;color:var(--ink-2);margin-top:3px}
+
+/* ---------- Rangos (20/12): columna RAVEN */
+#v-rangos .mx th.hl{background:#E8344B}#v-rangos .mx td.hl{background:color-mix(in srgb,#E8344B 9%,transparent)}#v-rangos .mx td{padding:11px 10px}#v-rangos .dkv a{color:inherit;text-decoration:underline}
