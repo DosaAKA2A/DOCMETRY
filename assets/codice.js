@@ -11,6 +11,8 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 // ---------- formato
+const CREOS = window.CREOS;
+const ASSETS = document.currentScript.src; // las imágenes se piden junto a este archivo, también desde /ederus/
 const CDN = 'https://cdn.jsdelivr.net/gh/PrismarineJS/minecraft-assets@master/data/';
 const NF = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
 const fmt = v => v == null || v === '' ? '—' : (typeof v === 'number' ? NF.format(v) : v);
@@ -145,7 +147,7 @@ const VIEWS = [
   { g: 'Base de datos', id: 'cajas', t: 'Cajas y premios', ic: 'tripwire_hook', n: () => D.premios.length, d: 'Cada caja, sus premios y la probabilidad de cada uno.', w: 'w4' },
   { g: 'Base de datos', id: 'encantamientos', t: 'Encantamientos', ic: 'enchanted_book', n: () => D.encantamientos.length, d: 'Los de AdvancedEnchantments con su efecto al nivel máximo.', w: 'w4' },
   { g: 'Base de datos', id: 'mazmorras', t: 'Mazmorras', ic: 'trial_key', hot: 'Jefes', hotc: 'oro', n: () => (D.mazmorras || []).length, d: 'Requisitos, jefes, botín, cofres, encargos y tiendas de cada mazmorra.', w: 'w4' },
-  { g: 'Base de datos', id: 'mascotas', t: 'Mascotas', ic: 'wolf_spawn_egg', n: () => D.mascotas.length, d: 'Mascotas de CombatPets y de dónde sale cada una.', w: 'w3' },
+  { g: 'Base de datos', id: 'creos', t: 'Creos', ic: 'wolf_spawn_egg', n: () => CREOS.lista.length, d: 'Todos los Creos con su rareza, sus rangos y sus habilidades.', w: 'w3' },
   { g: 'Base de datos', id: 'tags', t: 'Tags', ic: 'name_tag', n: () => D.tags.length, d: 'Todos los tags y cómo se consiguen.', w: 'w3' },
   { g: 'Sistemas', id: 'economia', t: 'Economía y MobCoins', ic: 'gold_ingot', d: 'Dónde nace el dinero, dónde muere y cuánto vale cada cosa en MobCoins.', w: 'w6' },
   { g: 'Sistemas', id: 'progresion', t: 'Rankup, playtime y misiones', ic: 'experience_bottle', d: 'Lo que se gana subiendo de rango, jugando horas y haciendo misiones.', w: 'w4' },
@@ -174,7 +176,7 @@ const VH_ART = {
   cajas: ['tripwire_hook', 'trial_key', 'ominous_trial_key', 'gold_ingot', 'emerald', 'diamond'],
   encantamientos: ['enchanted_book', 'experience_bottle', 'lapis_lazuli', 'book', 'amethyst_shard', 'glowstone_dust'],
   mazmorras: ['ominous_trial_key', 'iron_sword', 'trial_key', 'heavy_core', 'netherite_scrap', 'totem_of_undying'],
-  mascotas: ['bone', 'wolf_spawn_egg', 'cat_spawn_egg', 'allay_spawn_egg', 'cookie', 'lead'],
+  creos: ['bone', 'wolf_spawn_egg', 'cat_spawn_egg', 'allay_spawn_egg', 'cookie', 'lead'],
   tags: ['name_tag', 'paper', 'writable_book', 'oak_sign', 'feather', 'ink_sac'],
   economia: ['gold_ingot', 'emerald', 'gold_nugget', 'diamond', 'raw_gold', 'gold_block'],
   progresion: ['experience_bottle', 'clock_00', 'map', 'compass_00', 'writable_book', 'recovery_compass_00'],
@@ -187,7 +189,7 @@ const VH_ART = {
 function head(id, title, p, stats = []) {
   const v = VI[id];
   const art = (VH_ART[id] || []).slice(0, 1).map(ic => `<span class="vh__disco"></span><img alt="" data-id="${ic}" class="vh__obj">`).join('');
-  return `<header class="vh" data-v="${id}"><div class="vh__art" aria-hidden="true">${art}</div><nav class="crumbs" aria-label="Migas"><a href="#inicio">EDERUSDEX</a><span>›</span><span>${esc(v.g)}</span><span>›</span><b>${esc(v.t)}</b><em class="upd">Actualizado ${id === 'pesca' ? '14/12/2026' : id === 'tl-armaduras' || id === 'tl-armas' ? '10/12/2026' : '09/11/2026'}</em></nav><h1>${split(title)}</h1>${p ? `<p>${p}</p>` : ''}${stats.length ? `<div class="stats">${stats.map(([k, b]) => `<span class="chip"><i></i>${k} <b>${b}</b></span>`).join('')}</div>` : ''}</header>`;
+  return `<header class="vh" data-v="${id}"><div class="vh__art" aria-hidden="true">${art}</div><nav class="crumbs" aria-label="Migas"><a href="#inicio">EDERUSDEX</a><span>›</span><span>${esc(v.g)}</span><span>›</span><b>${esc(v.t)}</b><em class="upd">Actualizado ${id === 'creos' ? '20/12/2026' : id === 'pesca' ? '14/12/2026' : id === 'tl-armaduras' || id === 'tl-armas' ? '10/12/2026' : '09/11/2026'}</em></nav><h1>${split(title)}</h1>${p ? `<p>${p}</p>` : ''}${stats.length ? `<div class="stats">${stats.map(([k, b]) => `<span class="chip"><i></i>${k} <b>${b}</b></span>`).join('')}</div>` : ''}</header>`;
 }
 function sect(title, inner, n, sub) {
   return `<section class="sect"><div class="sect__h rv"><h2>${n ? `<small>${n}</small>` : ''}${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${inner}</section>`;
@@ -481,11 +483,23 @@ function encDetail(e) {
     kv: [['Nombre en inglés', esc(e.en)], ['Tier', `<span class="pill tier-${t}">${esc(e.tier)}</span>`], ['Para', esc(e.para)], ['Niveles', fmt(e.niveles)]],
     extra: (e.desc ? `<div><h4>Qué hace</h4><p class="encdesc">${esc(e.desc)}</p></div>` : '') + (libros ? `<div><h4>Libros por nivel</h4><div class="books">${libros}</div></div>` : '') });
 }
+// Creos: colores de las rarezas de CreosSystem (pets/tiers) y cara de su cabeza (Egg_Skin), cuadrada
+const CR_C = { Legendario: '#FFC857', Épico: '#B45CFF', Raro: '#39D0FF', Común: '#B8C3CB', Exclusivo: '#FF5DA2' };
+const crImg = c => new URL('creos/' + c.img + '.webp?v=3', ASSETS).href;
+function creoDetail(c) {
+  const nv = CREOS.nv, z = CREOS.rarezas.find(x => x.r === c.r), sel = z.sel.filter(s => s[1]);
+  const hab = (h, t, q) => h ? `<div class="eqh"><b>${esc(h.n)}</b><small>${t}${q ? ' · ' + q : ''}${h.e ? ` · Espera: ${h.e} s` : ''}</small><p>${esc(h.d)}</p></div>` : '';
+  const como = c.de ? c.de + '.' : (c.r === 'Legendario' ? 'No aparece solo en el mundo: hace falta un Invocador Legendario. ' : 'Puede aparecer salvaje por el mundo. ') + `Debilítalo y séllalo con un Relicario (${sel.map(s => `${s[0]} ${s[1]} %`).join(', ')}).`;
+  openDrawer({ kind: 'Creo · ' + c.rol, title: c.n, art: `<img class="cr-art" src="${crImg(c)}" alt="">`, color: CR_C[c.r], link: 'creos/' + c.id,
+    sub: `<span class="pill" style="background:${CR_C[c.r]};color:#0b0a16">${c.r}</span>`,
+    kv: [['Rareza', c.r], ['Rol', c.rol], ['Vida al nivel 1', fmt(c.vida)], ['Daño al nivel 1', fmt(c.dano)], ...(c.max || z.max ? [['Nivel máximo', c.max || z.max]] : []), ['Rangos', 'I, II y III'], ...(c.m ? [['Montura', `${c.m === 'vuelo' ? 'Vuela' : 'Por tierra'}, desde el nivel ${nv.mon}`]] : [])],
+    extra: `<div><h4>Habilidades</h4>${hab(c.pas, 'Pasiva')}${hab(c.act, 'Activa', 'Desde el nivel ' + nv.act)}${hab(c.man, 'Mando', 'Desde el nivel ' + nv.man)}${hab(c.tra, 'Transformación', 'Desde el nivel ' + nv.tra)}</div><div><h4>Cómo se consigue</h4><p class="encdesc">${esc(como)}</p></div>` });
+}
 const PZOPEN = {
   cajas: id => { const b = $(`.pzcard[data-caja="${CSS.escape(id)}"]`); if (b) b.click(); },
   pesca: id => { const v = built.pesca; if (id === 'caja') { const c = $('#pz-cajapesca'); if (c) c.click(); return; } const z = (/^(calamity|charco)-/.exec(id) || [0, 'normal'])[1]; if (v && v.pescaZona) v.pescaZona(z); const b = $(`#pzcards .pzcard[data-tier="${CSS.escape(id.replace(/^(calamity|charco)-/, ''))}"]`); if (b) b.click(); },
 };
-const FIND = { encantamientos: [() => D.encantamientos, encDetail], 'tl-armaduras': [() => D.armaduras, setDetail], 'tl-armas': [() => D.armas, armaDetail], 'tl-anomalias': [() => D.anomalias, anDetail] };
+const FIND = { encantamientos: [() => D.encantamientos, encDetail], 'tl-armaduras': [() => D.armaduras, setDetail], 'tl-armas': [() => D.armas, armaDetail], 'tl-anomalias': [() => D.anomalias, anDetail], creos: [() => CREOS.lista, creoDetail] };
 
 // ---------- comparador
 const tray = $('#tray'), cmpEl = $('#cmp'); const CMP = { kind: null, items: [] };
@@ -547,7 +561,7 @@ const tierStats = (list, tiers) => tiers.map(t => [`Tier ${t}`, list.filter(x =>
 const B = {
   inicio(el) {
     const topA = [...D.armaduras].sort((a, b) => b.poder - a.poder), topW = [...D.armas].sort((a, b) => (b.tier === 'EX') - (a.tier === 'EX') || b.poder - a.poder), topN = [...D.anomalias].sort((a, b) => b.dificultad - a.dificultad);
-        const total = D.armaduras.length + D.armas.length + D.anomalias.length + D.premios.length + D.encantamientos.length + D.mascotas.length + D.tags.length + D.jefes.length;
+        const total = D.armaduras.length + D.armas.length + D.anomalias.length + D.premios.length + D.encantamientos.length + CREOS.lista.length + D.tags.length + D.jefes.length;
     const word = [...'EDERUSDEX'].map((ch, i) => `<span style="--i:${i}"${i > 5 ? ' class="az"' : ''}>${ch}</span>`).join('');
     const slot = (kind, it, art, v) => `<button type="button" class="slot${it.tier === 'EX' ? ' glint' : ''}" data-tip="${kind}:${esc(it.id)}" data-go="${v}/${esc(it.id)}" aria-label="${esc(it.nombre)}, tier ${it.tier}">${art}<span class="q">${it.tier}</span></button>`;
     const inv = topA.slice(0, 9).map(s => slot('a', s, ico(s.icon, s.dye), 'tl-armaduras')).join('') + topW.slice(0, 9).map(a => slot('w', a, ico(a.icon), 'tl-armas')).join('') + topN.slice(0, 9).map(a => slot('n', a, face(a), 'tl-anomalias')).join('');
@@ -672,9 +686,30 @@ const B = {
     hydrate($('#td', el)); hydrate($('#tn', el)); hydrate($('#ta', el));
     table($('#tb', el), [{ k: 'mob', l: 'Mob', render: (r, re) => `<span class="row">${mobFace(r)}<b>${hl(r.mob, re)}</b></span>` }, { k: 'vida', l: 'Vida', t: 'bar' }, { k: 'dano', l: 'Daño', t: 'num' }, { k: 'armadura', l: 'Armadura', t: 'num' }, { k: 'habilidades', l: 'Habilidades', t: 'num' }, { k: 'fichero', l: 'Grupo' }], D.jefes, { filters: ['fichero'], sort: 'vida', name: 'mazmorras' });
   },
-  mascotas(el) {
-    el.innerHTML = head('mascotas', 'Mascotas', `${D.mascotas.length} mascotas de CombatPets. Fuente según las cajas; las demás se capturan.`, [['Mascotas', D.mascotas.length], ['Capturables', D.mascotas.filter(m => m.capturable === 'Sí').length]]) + '<div id="tb" class="rv"></div>' + fichas('mascotas');
-    table($('#tb', el), [{ k: 'mascota', l: 'Mascota', render: (r, re) => `<span class="row">${ico(r.icon)}<b>${hl(r.mascota, re)}</b></span>` }, { k: 'vida', l: 'Vida', t: 'bar' }, { k: 'dano', l: 'Daño', t: 'num' }, { k: 'capturable', l: 'Capturable' }, { k: 'fuente', l: 'De dónde sale' }], D.mascotas, { filters: ['capturable'], sort: 'vida', name: 'mascotas' });
+  creos(el) {
+    const L = CREOS.lista, R = CREOS.rarezas, nv = CREOS.nv, hrs = s => s < 3600 ? s / 60 + ' min' : s / 3600 + ' h';
+    const roles = [...new Set(L.map(c => c.rol))].sort();
+    el.innerHTML = head('creos', 'Creos', `Los ${L.length} Creos que hay ahora, ordenados por rareza y, dentro de cada una, de más a menos vida. Toca uno para ver sus habilidades y cómo se consigue.`, [['Creos', L.length], ['Rarezas', R.length], ['Rangos', 3]]) +
+      `<div class="tlbar cr-bar rv"><div class="tlbar__row"><label class="field">${SVG.search}<input type="search" placeholder="Buscar un Creo…" aria-label="Buscar un Creo"></label>
+        <span class="sel"><select aria-label="Rol"><option value="">Rol: todos</option>${roles.map(x => `<option>${x}</option>`).join('')}</select></span><span class="cnt" aria-live="polite"></span></div>
+        <div class="tlbar__row"><span class="lab">Rareza</span><div class="chips">${R.map(x => `<button type="button" class="tchip largo on" data-r="${x.r}" style="--tc:${CR_C[x.r]}" aria-pressed="true">${x.r}</button>`).join('')}</div></div></div>` +
+      `<div class="tl one is-in cr-tl"><div class="tl-grid">${R.map(x => { const cs = L.filter(c => c.r === x.r).sort((a, b) => b.vida - a.vida); return `<div class="tl-row cr-sec" data-r="${x.r}" style="--nc:1;--tc:${CR_C[x.r]};--rc:${CR_C[x.r]}"><div class="tl-t largo"><b>${x.r}</b>${x.max ? `<small>Nivel máx. ${x.max}</small>` : ''}<span>${cs.length}</span></div><div class="tl-c">${cs.map(c =>
+        `<button type="button" class="cr" data-id="${c.id}" title="${esc(c.n)} · ${c.rol}"><img src="${crImg(c)}" alt="" width="60" height="60" loading="lazy"><b class="cr__n">${esc(c.n)}</b></button>`).join('')}</div></div>`; }).join('')}</div></div>` +
+      '<p class="note cr-nada" hidden>Ningún Creo coincide con el filtro.</p>' +
+      sect('Rarezas', '<div id="cr-rz"></div>', '', 'Cada Creo tiene una rareza fija. Cuanto mejor es, más nivel alcanza y más aguanta.') +
+      sect('Rangos', `<div class="cr-rangos">${[['I', 'El que trae el Creo.', 'Sin bono'], ['II', 'Se compra desde la mitad de su nivel máximo.', '+15 % de potencia y 15 % menos de espera'], ['III', 'Se compra en su nivel máximo.', '+30 % de potencia y 25 % menos de espera']].map(([n, c, b]) => `<div class="glass cr-rg"><b>${n}</b><div><strong>${b}</strong><span>${c}</span></div></div>`).join('')}</div><div id="cr-rg"></div>`, '', 'El rango mejora la habilidad activa y el mando. Se compra en el menú del Creo, en el libro de habilidades.');
+    const tabla = (id, cab, filas) => { $(id, el).innerHTML = `<div class="tw cr-tw"><table><thead><tr>${cab.map((c, i) => `<th scope="col"${i ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((c, i) => `<td${i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+    const pr = x => `<b style="color:${CR_C[x.r]}">${x.r}</b>`;
+    tabla('#cr-rz', ['Rareza', 'Nivel máximo', 'Revive solo en', 'Revivirlo ya', ...R[0].sel.map(s => 'Sellar: ' + s[0])], R.map(x => [pr(x), x.max || 'Según el Creo', hrs(x.esp), '$' + fmt(x.rev), ...x.sel.map(s => s[1] ? s[1] + ' %' : '—')]));
+    tabla('#cr-rg', ['Rareza', 'Rango II', 'Rango III'], R.map(x => [pr(x), '$' + fmt(x.r2), '$' + fmt(x.r3)]));
+    const inp = $('.cr-bar input', el), sel = $('.cr-bar select', el), off = new Set();
+    const filtra = () => { const t = norm(inp.value); let n = 0;
+      $$('.cr-sec', el).forEach(s => { let k = 0; $$('.cr', s).forEach(b => { const c = L.find(x => x.id === b.dataset.id), ok = !off.has(c.r) && (!sel.value || c.rol === sel.value) && (!t || norm(c.n + ' ' + c.r + ' ' + c.rol).includes(t)); b.hidden = !ok; if (ok) k++; }); s.hidden = !k; n += k; });
+      $('.cr-bar .cnt', el).innerHTML = `<b>${n}</b>Creos`; $('.cr-nada', el).hidden = n > 0; };
+    inp.addEventListener('input', filtra); sel.addEventListener('change', filtra);
+    $$('.cr-bar .tchip', el).forEach(b => b.addEventListener('click', () => { const r = b.dataset.r, on = off.has(r); on ? off.delete(r) : off.add(r); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); filtra(); }));
+    $$('.cr', el).forEach(b => b.addEventListener('click', () => creoDetail(L.find(c => c.id === b.dataset.id))));
+    filtra();
   },
   tags(el) {
     const cats = [...new Set(D.tags.map(t => t.categoria))];
@@ -879,7 +914,7 @@ function show(id) {
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  const [path, q] = h.split('--'); const [v, id] = path.split('/');
+  const [path, q] = h.split('--'); let [v, id] = path.split('/'); if (v === 'mascotas') v = 'creos';
   closeDrawer(); show(v || 'inicio'); closeNav();
   if (id && PZOPEN[v]) setTimeout(() => PZOPEN[v](id), first ? 300 : 120);
   if (id && FIND[v]) { const [list, fn] = FIND[v]; const it = list().find(x => String(x.id) === id); if (it) setTimeout(() => fn(it), first ? 300 : 120); }
@@ -902,7 +937,7 @@ const IDX = [...D.armaduras.map(s => ({ t: s.nombre, s: 'Armadura · ' + s.orige
   ...D.premios.map(p => ({ t: p.premio, s: 'Premio · Caja ' + p.caja + ' · ' + NF.format(p.pct) + ' %', v: 'cajas', i: tag('Caja'), f: p.premio, g: 'Premios', w: 2 })),
   ...D.encantamientos.map(e => ({ t: e.nombre, s: 'Encantamiento · ' + e.tier + ' · ' + e.para, v: 'encantamientos', i: tag('Enc'), f: e.nombre, g: 'Encantamientos', w: 3 })),
   ...D.jefes.map(j => ({ t: j.mob, s: 'Mob de mazmorra · ' + NF.format(j.vida) + ' de vida', v: 'mazmorras', i: mobFace(j), f: j.mob, g: 'Mazmorras', w: 3 })),
-  ...D.mascotas.map(m => ({ t: m.mascota, s: 'Mascota · ' + (m.fuente || ''), v: 'mascotas', i: ico(m.icon), f: m.mascota, g: 'Mascotas', w: 2 })),
+  ...CREOS.lista.map(c => ({ t: c.n, s: 'Creo · ' + c.r + ' · ' + c.rol, v: 'creos/' + c.id, i: `<span class="ic"><img alt="" loading="lazy" src="${crImg(c)}"></span>`, g: 'Creos', w: 4 })),
   ...D.tags.map(t => ({ t: t.tag, s: 'Tag · ' + t.categoria, v: 'tags', i: tag('Tag'), f: t.tag, g: 'Tags', w: 1 })),
   ...D.mc_tiendas.map(t => ({ t: t.articulo, s: t.tienda + ' · ' + NF.format(t.precio) + ' MC', v: 'economia', i: tag('MC'), f: t.articulo, g: 'Tiendas de MobCoins', w: 1 })),
   ...VIEWS.map(v => ({ t: v.t, s: 'Sección' + (v.d ? ' · ' + v.d : ''), v: v.id, i: ico(v.ic), g: 'Secciones', w: 9 }))].map(e => ({ ...e, n: norm(e.t + ' ' + e.s), nt: norm(e.t) }));

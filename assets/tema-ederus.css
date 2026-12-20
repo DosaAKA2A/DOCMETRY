@@ -168,7 +168,7 @@ h1,h2,h3,h4{font-family:var(--f-head);font-stretch:100%!important;letter-spacing
 .vh[data-v="cajas"],.vh[data-v="economia"],.vh[data-v="rangos"]{--tinte:255,201,74}
 .vh[data-v="encantamientos"],.vh[data-v="tags"]{--tinte:235,134,249}
 .vh[data-v="mazmorras"]{--tinte:232,165,32}
-.vh[data-v="mascotas"],.vh[data-v="mundo"],.vh[data-v="progresion"]{--tinte:75,227,176}
+.vh[data-v="creos"],.vh[data-v="mundo"],.vh[data-v="progresion"]{--tinte:75,227,176}
 .vh[data-v="combate"],.vh[data-v="calamity"]{--tinte:226,72,63}
 .vh[data-v="pesca"]{--tinte:69,142,231}
 @media (max-width:760px){.vh__art{width:84px;height:84px;right:14px;top:auto;bottom:14px;transform:none;opacity:.5}.vh h1,.vh p{max-width:100%}}
