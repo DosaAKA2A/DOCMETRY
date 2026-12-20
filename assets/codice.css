@@ -744,6 +744,11 @@ main{view-transition-name:main-view}
 .pzcard{text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .15s,transform .15s cubic-bezier(.2,.7,.2,1)}
 .pzcard:hover{border-color:var(--az);transform:translateY(-2px)}
 .pzcard .ct__more{color:var(--az)}
+/* caja destacada (20/12): primera y a todo el ancho */
+.cc.pzdest{grid-column:1/-1;--hb:var(--gold);border-color:var(--gold)}
+.pzdest__t{margin-left:auto;font:700 12px/1 var(--f-body,inherit);color:var(--gold);text-transform:none;letter-spacing:0}
+.pzdest__ic{display:flex;flex-wrap:wrap;gap:10px}
+.pzdest .kv{max-width:440px}
 .pz-wrap{display:grid;gap:14px}
 .pz-f{max-width:420px}
 .pz-ayuda{margin:0}
